@@ -194,7 +194,10 @@
 
         <div>
             <h1>Galerie Photo</h1>
-            <p>Découvrez les photos publiées par nos utilisateurs.</p>
+
+            <p>
+                Découvrez les photos publiées par nos utilisateurs.
+            </p>
         </div>
 
         <div class="header-actions">
@@ -205,6 +208,10 @@
                     Bienvenue {{ app.user.pseudo }}
                 </span>
 
+                <a href="{{ path('app_gallery') }}">
+                    Ma galerie
+                </a>
+
                 <a href="{{ path('app_logout') }}">
                     Se déconnecter
                 </a>
@@ -213,6 +220,10 @@
 
                 <a href="{{ path('app_login') }}">
                     Se connecter
+                </a>
+
+                <a href="{{ path('app_registration') }}">
+                    Créer un compte
                 </a>
 
             {% endif %}
@@ -236,7 +247,9 @@
 
             {% else %}
 
-                <p>Aucune galerie disponible.</p>
+                <p>
+                    Aucune galerie disponible.
+                </p>
 
             {% endfor %}
 

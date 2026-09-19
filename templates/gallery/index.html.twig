@@ -1,0 +1,230 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ma galerie{% endblock %}
+
+{% block body %}
+
+<style>
+    .gallery-page {
+        min-height: 100vh;
+        background: #f0f4f8;
+        padding: 40px;
+        box-sizing: border-box;
+    }
+
+    .gallery-header {
+        max-width: 1100px;
+        margin: 0 auto 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .gallery-header h1 {
+        margin: 0;
+        color: #1e3a5f;
+    }
+
+    .gallery-header p {
+        color: #718096;
+        margin-bottom: 0;
+    }
+
+    .gallery-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .gallery-actions a {
+        text-decoration: none;
+        padding: 10px 15px;
+        border-radius: 8px;
+        background: #1e3a5f;
+        color: white;
+        font-weight: 600;
+    }
+
+    .gallery-actions a:hover {
+        background: #2c5282;
+    }
+
+    .photo-grid {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .photo-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .photo-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .photo-info {
+        padding: 15px;
+    }
+
+    .photo-info p {
+        margin: 7px 0;
+        color: #718096;
+        font-size: 14px;
+    }
+
+    .photo-info strong {
+        color: #2d3748;
+    }
+
+    .empty-gallery {
+        max-width: 600px;
+        margin: 60px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        text-align: center;
+        color: #718096;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .empty-gallery h2 {
+        color: #1e3a5f;
+        margin-top: 0;
+    }
+
+    @media (max-width: 900px) {
+        .photo-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (max-width: 650px) {
+        .gallery-page {
+            padding: 20px;
+        }
+
+        .gallery-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .gallery-actions {
+            width: 100%;
+        }
+
+        .gallery-actions a {
+            flex: 1;
+            text-align: center;
+        }
+
+        .photo-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>
+
+
+<div class="gallery-page">
+
+    <div class="gallery-header">
+
+        <div>
+
+            <h1>Ma galerie</h1>
+
+            <p>
+                Bienvenue {{ app.user.pseudo }}.
+            </p>
+
+        </div>
+
+
+        <div class="gallery-actions">
+
+            <a href="{{ path('app_home') }}">
+                Accueil
+            </a>
+
+            <a href="{{ path('app_logout') }}">
+                Se déconnecter
+            </a>
+
+        </div>
+
+    </div>
+
+
+    {% if photos is not empty %}
+
+        <div class="photo-grid">
+
+            {% for photo in photos %}
+
+                <article class="photo-card">
+
+                    <img
+                        src="{{ asset('uploads/' ~ photo.filename) }}"
+                        alt="Ma photo"
+                    >
+
+                    <div class="photo-info">
+
+                        <p>
+                            <strong>Ordre :</strong>
+
+                            {% if photo.ordre is not null %}
+
+                                {{ photo.ordre }}
+
+                            {% else %}
+
+                                Non publiée
+
+                            {% endif %}
+
+                        </p>
+
+                        <p>
+                            <strong>Date :</strong>
+                            {{ photo.createdAt|date('d/m/Y H:i') }}
+                        </p>
+
+                        <p>
+                            <strong>Taille :</strong>
+                            {{ photo.size }} octets
+                        </p>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-gallery">
+
+            <h2>Votre galerie est vide</h2>
+
+            <p>
+                Vous n'avez encore ajouté aucune photo.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
