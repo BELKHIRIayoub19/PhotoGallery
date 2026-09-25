@@ -1,0 +1,204 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une photo{% endblock %}
+
+{% block body %}
+
+<style>
+    .photo-page {
+        min-height: 100vh;
+        background: #f0f4f8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+        box-sizing: border-box;
+    }
+
+    .photo-card {
+        width: 100%;
+        max-width: 520px;
+        background: white;
+        padding: 35px;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
+    }
+
+    .photo-card h1 {
+        margin: 0 0 10px;
+        color: #1e3a5f;
+        text-align: center;
+    }
+
+    .description {
+        text-align: center;
+        color: #718096;
+        margin-bottom: 30px;
+        line-height: 1.6;
+    }
+
+    .error-message {
+        background: #fff5f5;
+        border: 1px solid #feb2b2;
+        color: #c53030;
+        padding: 14px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+    .file-group {
+        margin-bottom: 20px;
+    }
+
+    .file-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #2d3748;
+    }
+
+    .file-input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #cbd5e0;
+        border-radius: 8px;
+        box-sizing: border-box;
+        background: #fff;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    .file-input:focus {
+        outline: none;
+        border-color: #2c5282;
+    }
+
+    .information {
+        background: #f7fafc;
+        border-left: 4px solid #2c5282;
+        padding: 14px;
+        margin-bottom: 25px;
+        border-radius: 6px;
+        color: #4a5568;
+        line-height: 1.6;
+    }
+
+    .information strong {
+        color: #2d3748;
+    }
+
+    .photo-button {
+        width: 100%;
+        border: none;
+        background: #1e3a5f;
+        color: white;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .photo-button:hover {
+        background: #2c5282;
+    }
+
+    .links {
+        text-align: center;
+        margin-top: 22px;
+    }
+
+    .links a {
+        color: #2c5282;
+        text-decoration: none;
+    }
+
+    .links a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="photo-page">
+
+    <div class="photo-card">
+
+        <h1>Ajouter une photo</h1>
+
+        <p class="description">
+            Ajoutez une nouvelle photo à votre galerie personnelle.
+        </p>
+
+        {% if error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <div class="information">
+            <strong>Formats autorisés :</strong> JPEG et PNG
+            <br>
+            <strong>Taille maximale :</strong> 5 Mo
+            <br>
+            La photo sera ajoutée à votre galerie et restera
+            non publiée tant qu'aucun ordre ne lui sera attribué.
+        </div>
+
+        <form
+            method="post"
+            enctype="multipart/form-data"
+        >
+
+            <input
+                type="hidden"
+                name="_token"
+                value="{{ csrf_token('upload_photo') }}"
+            >
+
+            <div class="file-group">
+
+                <label
+                    for="photo"
+                    class="file-label"
+                >
+                    Choisir une photo
+                </label>
+
+                <input
+                    type="file"
+                    id="photo"
+                    name="photo"
+                    class="file-input"
+                    accept="image/jpeg,image/png"
+                    required
+                >
+
+            </div>
+
+            <button
+                type="submit"
+                class="photo-button"
+            >
+                Ajouter la photo
+            </button>
+
+        </form>
+
+        <div class="links">
+
+            <a href="{{ path('app_gallery') }}">
+                Retour à ma galerie
+            </a>
+
+            <br><br>
+
+            <a href="{{ path('app_home') }}">
+                Retour à l'accueil
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

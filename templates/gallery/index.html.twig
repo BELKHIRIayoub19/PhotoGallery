@@ -8,40 +8,53 @@
     .gallery-page {
         min-height: 100vh;
         background: #f0f4f8;
-        padding: 40px;
+        padding: 35px 25px 50px;
         box-sizing: border-box;
     }
 
+    .gallery-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
     .gallery-header {
-        max-width: 1100px;
-        margin: 0 auto 30px;
+        background: white;
+        border-radius: 16px;
+        padding: 25px 30px;
+        margin-bottom: 25px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
         display: flex;
         justify-content: space-between;
         align-items: center;
         gap: 20px;
     }
 
-    .gallery-header h1 {
-        margin: 0;
+    .gallery-title h1 {
+        margin: 0 0 8px;
         color: #1e3a5f;
+        font-size: 30px;
     }
 
-    .gallery-header p {
+    .gallery-title p {
+        margin: 0;
         color: #718096;
-        margin-bottom: 0;
+        font-size: 15px;
     }
 
     .gallery-actions {
         display: flex;
         gap: 10px;
+        flex-wrap: wrap;
     }
 
     .gallery-actions a {
-        text-decoration: none;
+        display: inline-block;
         padding: 10px 15px;
         border-radius: 8px;
+        text-decoration: none;
         background: #1e3a5f;
         color: white;
+        font-size: 14px;
         font-weight: 600;
     }
 
@@ -49,9 +62,49 @@
         background: #2c5282;
     }
 
+    .gallery-actions .add-photo-button {
+        background: #2c5282;
+    }
+
+    .gallery-actions .add-photo-button:hover {
+        background: #1e3a5f;
+    }
+
+    .flash-message {
+        margin-bottom: 20px;
+        padding: 13px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    .flash-success {
+        background: #f0fff4;
+        border: 1px solid #9ae6b4;
+        color: #276749;
+    }
+
+    .flash-error {
+        background: #fff5f5;
+        border: 1px solid #feb2b2;
+        color: #c53030;
+    }
+
+    .gallery-info {
+        background: white;
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        color: #4a5568;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .gallery-info strong {
+        color: #1e3a5f;
+    }
+
     .photo-grid {
-        max-width: 1100px;
-        margin: 0 auto;
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 20px;
@@ -59,59 +112,187 @@
 
     .photo-card {
         background: white;
-        border-radius: 12px;
+        border-radius: 14px;
         overflow: hidden;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
     }
 
-    .photo-card img {
+    .photo-image {
         width: 100%;
-        height: 200px;
-        object-fit: cover;
+        height: 190px;
         display: block;
+        object-fit: cover;
+        background: #edf2f7;
     }
 
-    .photo-info {
+    .photo-content {
         padding: 15px;
     }
 
-    .photo-info p {
-        margin: 7px 0;
-        color: #718096;
-        font-size: 14px;
+    .photo-status {
+        margin-bottom: 14px;
     }
 
-    .photo-info strong {
+    .status-badge {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .status-published {
+        background: #c6f6d5;
+        color: #276749;
+    }
+
+    .status-private {
+        background: #edf2f7;
+        color: #4a5568;
+    }
+
+    .photo-details {
+        border-top: 1px solid #edf2f7;
+        padding-top: 10px;
+    }
+
+    .photo-detail {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin: 8px 0;
+        font-size: 13px;
+    }
+
+    .photo-detail-label {
+        color: #718096;
+    }
+
+    .photo-detail-value {
         color: #2d3748;
+        font-weight: 600;
+        text-align: right;
+    }
+
+    .photo-actions {
+        margin-top: 15px;
+        padding-top: 14px;
+        border-top: 1px solid #edf2f7;
+    }
+
+    .order-display {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .order-number {
+        color: #2d3748;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .edit-order-button {
+        border: none;
+        background: transparent;
+        color: #2c5282;
+        padding: 0;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .edit-order-button:hover {
+        text-decoration: underline;
+    }
+
+    .order-form {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .order-input {
+        width: 85px;
+        padding: 9px 10px;
+        border: 1px solid #cbd5e0;
+        border-radius: 7px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .order-input:focus {
+        outline: none;
+        border-color: #2c5282;
+    }
+
+    .order-submit {
+        flex: 1;
+        border: none;
+        background: #1e3a5f;
+        color: white;
+        padding: 9px 10px;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .order-submit:hover {
+        background: #2c5282;
+    }
+
+    .delete-form {
+        margin-top: 10px;
+    }
+
+    .delete-button {
+        width: 100%;
+        border: 1px solid #feb2b2;
+        background: white;
+        color: #c53030;
+        padding: 9px;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .delete-button:hover {
+        background: #fff5f5;
     }
 
     .empty-gallery {
+        background: white;
         max-width: 600px;
         margin: 60px auto;
-        background: white;
-        padding: 40px;
-        border-radius: 12px;
+        padding: 45px 30px;
+        border-radius: 14px;
         text-align: center;
-        color: #718096;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
     }
 
     .empty-gallery h2 {
+        margin: 0 0 10px;
         color: #1e3a5f;
-        margin-top: 0;
     }
 
-    @media (max-width: 900px) {
+    .empty-gallery p {
+        margin: 0;
+        color: #718096;
+    }
+
+    @media (max-width: 1050px) {
         .photo-grid {
             grid-template-columns: repeat(3, 1fr);
         }
     }
 
-    @media (max-width: 650px) {
-        .gallery-page {
-            padding: 20px;
-        }
-
+    @media (max-width: 750px) {
         .gallery-header {
             flex-direction: column;
             align-items: flex-start;
@@ -130,100 +311,324 @@
             grid-template-columns: repeat(2, 1fr);
         }
     }
-</style>
 
+    @media (max-width: 500px) {
+        .gallery-page {
+            padding: 20px 15px;
+        }
+
+        .gallery-header {
+            padding: 20px;
+        }
+
+        .gallery-actions {
+            flex-direction: column;
+        }
+
+        .gallery-actions a {
+            width: 100%;
+        }
+
+        .photo-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
 
 <div class="gallery-page">
 
-    <div class="gallery-header">
+    <div class="gallery-container">
 
-        <div>
+        <div class="gallery-header">
 
-            <h1>Ma galerie</h1>
+            <div class="gallery-title">
 
-            <p>
-                Bienvenue {{ app.user.pseudo }}.
-            </p>
+                <h1>Ma galerie</h1>
+
+                <p>
+                    Bienvenue {{ app.user.pseudo }}.
+                </p>
+
+            </div>
+
+            <div class="gallery-actions">
+
+                <a
+                    href="{{ path('app_photo_add') }}"
+                    class="add-photo-button"
+                >
+                    Ajouter une photo
+                </a>
+
+                <a href="{{ path('app_home') }}">
+                    Accueil
+                </a>
+
+                <a href="{{ path('app_logout') }}">
+                    Se déconnecter
+                </a>
+
+            </div>
 
         </div>
 
+        {% for message in app.flashes('success') %}
 
-        <div class="gallery-actions">
+            <div class="flash-message flash-success">
+                {{ message }}
+            </div>
 
-            <a href="{{ path('app_home') }}">
-                Accueil
-            </a>
+        {% endfor %}
 
-            <a href="{{ path('app_logout') }}">
-                Se déconnecter
-            </a>
+        {% for message in app.flashes('error') %}
+
+            <div class="flash-message flash-error">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+        <div class="gallery-info">
+
+            <strong>Gestion des photos :</strong>
+            ajoutez vos images, définissez un ordre pour les publier
+            et supprimez celles dont vous n'avez plus besoin.
 
         </div>
+
+        {% if photos is not empty %}
+
+            <div class="photo-grid">
+
+                {% for photo in photos %}
+
+                    <article class="photo-card">
+
+                        <img
+                            src="{{ asset('uploads/' ~ photo.filename) }}"
+                            alt="Photo de {{ app.user.pseudo }}"
+                            class="photo-image"
+                        >
+
+                        <div class="photo-content">
+
+                            <div class="photo-status">
+
+                                {% if photo.ordre is not null %}
+
+                                    <span class="status-badge status-published">
+                                        Publiée
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge status-private">
+                                        Non publiée
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div class="photo-details">
+
+                                <div class="photo-detail">
+
+                                    <span class="photo-detail-label">
+                                        Ordre
+                                    </span>
+
+                                    <span class="photo-detail-value">
+
+                                        {% if photo.ordre is not null %}
+
+                                            {{ photo.ordre }}
+
+                                        {% else %}
+
+                                            —
+
+                                        {% endif %}
+
+                                    </span>
+
+                                </div>
+
+                                <div class="photo-detail">
+
+                                    <span class="photo-detail-label">
+                                        Date
+                                    </span>
+
+                                    <span class="photo-detail-value">
+                                        {{ photo.createdAt|date('d/m/Y H:i') }}
+                                    </span>
+
+                                </div>
+
+                                <div class="photo-detail">
+
+                                    <span class="photo-detail-label">
+                                        Taille
+                                    </span>
+
+                                    <span class="photo-detail-value">
+
+                                        {% if photo.size >= 1048576 %}
+
+                                            {{ (photo.size / 1048576)|number_format(2, '.', ' ') }}
+                                            Mo
+
+                                        {% elseif photo.size >= 1024 %}
+
+                                            {{ (photo.size / 1024)|number_format(2, '.', ' ') }}
+                                            Ko
+
+                                        {% else %}
+
+                                            {{ photo.size }}
+                                            octets
+
+                                        {% endif %}
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="photo-actions">
+
+                                {% if photo.ordre is not null %}
+
+                                    <div class="order-display">
+
+                                        <span class="order-number">
+                                            Ordre : {{ photo.ordre }}
+                                        </span>
+
+                                        <button
+                                            type="button"
+                                            class="edit-order-button"
+                                            onclick="document.getElementById('order-form-{{ photo.id }}').style.display = 'flex'; this.style.display = 'none';"
+                                        >
+                                            Modifier
+                                        </button>
+
+                                    </div>
+
+                                    <form
+                                        method="post"
+                                        action="{{ path('app_photo_ordre', {id: photo.id}) }}"
+                                        id="order-form-{{ photo.id }}"
+                                        class="order-form"
+                                        style="display: none;"
+                                    >
+
+                                        <input
+                                            type="hidden"
+                                            name="_token"
+                                            value="{{ csrf_token('ordre_photo_' ~ photo.id) }}"
+                                        >
+
+                                        <input
+                                            type="number"
+                                            name="ordre"
+                                            min="1"
+                                            value="{{ photo.ordre }}"
+                                            class="order-input"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="order-submit"
+                                        >
+                                            Enregistrer
+                                        </button>
+
+                                    </form>
+
+                                {% else %}
+
+                                    <form
+                                        method="post"
+                                        action="{{ path('app_photo_ordre', {id: photo.id}) }}"
+                                        class="order-form"
+                                    >
+
+                                        <input
+                                            type="hidden"
+                                            name="_token"
+                                            value="{{ csrf_token('ordre_photo_' ~ photo.id) }}"
+                                        >
+
+                                        <input
+                                            type="number"
+                                            name="ordre"
+                                            min="1"
+                                            placeholder="Ordre"
+                                            class="order-input"
+                                            required
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="order-submit"
+                                        >
+                                            Publier
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+
+                                <form
+                                    method="post"
+                                    action="{{ path('app_photo_delete', {id: photo.id}) }}"
+                                    class="delete-form"
+                                    onsubmit="return confirm('Voulez-vous vraiment supprimer cette photo ?');"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="_token"
+                                        value="{{ csrf_token('delete_photo_' ~ photo.id) }}"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="delete-button"
+                                    >
+                                        Supprimer
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-gallery">
+
+                <h2>Votre galerie est vide</h2>
+
+                <p>
+                    Vous n'avez encore ajouté aucune photo.
+                </p>
+
+            </div>
+
+        {% endif %}
 
     </div>
-
-
-    {% if photos is not empty %}
-
-        <div class="photo-grid">
-
-            {% for photo in photos %}
-
-                <article class="photo-card">
-
-                    <img
-                        src="{{ asset('uploads/' ~ photo.filename) }}"
-                        alt="Ma photo"
-                    >
-
-                    <div class="photo-info">
-
-                        <p>
-                            <strong>Ordre :</strong>
-
-                            {% if photo.ordre is not null %}
-
-                                {{ photo.ordre }}
-
-                            {% else %}
-
-                                Non publiée
-
-                            {% endif %}
-
-                        </p>
-
-                        <p>
-                            <strong>Date :</strong>
-                            {{ photo.createdAt|date('d/m/Y H:i') }}
-                        </p>
-
-                        <p>
-                            <strong>Taille :</strong>
-                            {{ photo.size }} octets
-                        </p>
-
-                    </div>
-
-                </article>
-
-            {% endfor %}
-
-        </div>
-
-    {% else %}
-
-        <div class="empty-gallery">
-
-            <h2>Votre galerie est vide</h2>
-
-            <p>
-                Vous n'avez encore ajouté aucune photo.
-            </p>
-
-        </div>
-
-    {% endif %}
 
 </div>
 
