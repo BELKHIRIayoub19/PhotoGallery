@@ -1,3 +1,4 @@
+
 {% extends 'base.html.twig' %}
 
 {% block title %}Connexion{% endblock %}
@@ -66,6 +67,7 @@
         font-weight: bold;
         letter-spacing: 2px;
         color: #1e3a5f;
+        overflow-wrap: anywhere;
     }
 
     .form-group {
@@ -113,9 +115,19 @@
         background: #fff5f5;
         border: 1px solid #feb2b2;
         color: #c53030;
-        padding: 12px;
+        padding: 14px;
         border-radius: 8px;
         margin-bottom: 20px;
+    }
+
+    .error-message strong {
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .error-message p {
+        margin: 6px 0 0;
+        line-height: 1.5;
     }
 
     .links {
@@ -134,7 +146,6 @@
 </style>
 
 <div class="login-page">
-
     <div class="login-card">
 
         <h1>Connexion</h1>
@@ -143,17 +154,13 @@
             Connectez-vous à votre compte.
         </p>
 
-        {% if generatedPassword %}
-
-            <div class="success-message">
-
-                <h2>
-                    Votre compte a été créé avec succès !
-                </h2>
+        {% if generatedPassword|default(false) %}
+            <div class="success-message" role="status">
+                <h2>Votre compte a été créé avec succès !</h2>
 
                 <p>
                     Votre adresse e-mail :
-                    <strong>{{ registeredEmail }}</strong>
+                    <strong>{{ registeredEmail|default('') }}</strong>
                 </p>
 
                 <p>
@@ -167,23 +174,59 @@
                 <p>
                     Conservez ce mot de passe pour vous connecter.
                 </p>
+            </div>
+        {% endif %}
 
+        {% if accountBlocked|default(false) %}
+
+            <div class="error-message" role="alert">
+                <strong>Compte bloqué !</strong>
+
+                <p>
+                    Votre compte est bloqué après trois tentatives
+                    échouées. Vous ne pouvez plus vous connecter.
+                </p>
+
+                <p>
+                    Contactez l'administrateur pour demander
+                    le déblocage de votre compte.
+                </p>
+            </div>
+
+        {% elseif error|default(false) %}
+
+            <div class="error-message" role="alert">
+                <strong>Identifiants incorrects.</strong>
+
+                {% if failedAttempts|default(0) >= 2 %}
+                    <p>
+                        Attention : dernière tentative.
+                        Un nouvel échec bloquera votre compte.
+                    </p>
+
+                {% elseif failedAttempts|default(0) == 1 %}
+                    <p>
+                        Attention : il vous reste deux tentatives
+                        avant le blocage.
+                    </p>
+
+                {% else %}
+                    <p>
+                        Vérifiez votre adresse e-mail
+                        et votre mot de passe.
+                    </p>
+                {% endif %}
             </div>
 
         {% endif %}
 
-        {% if error %}
-
-            <div class="error-message">
-                Identifiants incorrects.
-            </div>
-
-        {% endif %}
-
-        <form method="post" autocomplete="off">
+        <form
+            method="post"
+            action="{{ path('app_login') }}"
+            autocomplete="off"
+        >
 
             <div class="form-group">
-
                 <label for="username">
                     Adresse e-mail
                 </label>
@@ -195,13 +238,13 @@
                     placeholder="Votre adresse e-mail"
                     value=""
                     autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false"
                     required
                 >
-
             </div>
 
             <div class="form-group">
-
                 <label for="password">
                     Mot de passe
                 </label>
@@ -211,11 +254,9 @@
                     id="password"
                     name="_password"
                     placeholder="Votre mot de passe"
-                    value=""
-                    autocomplete="new-password"
+                    autocomplete="current-password"
                     required
                 >
-
             </div>
 
             <input
@@ -224,17 +265,13 @@
                 value="{{ csrf_token('authenticate') }}"
             >
 
-            <button
-                type="submit"
-                class="login-button"
-            >
+            <button type="submit" class="login-button">
                 Se connecter
             </button>
 
         </form>
 
         <div class="links">
-
             <a href="{{ path('app_registration') }}">
                 Créer un compte
             </a>
@@ -244,11 +281,9 @@
             <a href="{{ path('app_home') }}">
                 Retour à l'accueil
             </a>
-
         </div>
 
     </div>
-
 </div>
 
 {% endblock %}
