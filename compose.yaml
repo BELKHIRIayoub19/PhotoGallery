@@ -1,0 +1,40 @@
+﻿services:
+  database:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: photogallery
+      MYSQL_USER: photogallery
+      MYSQL_PASSWORD: photogallery_password
+      MYSQL_ROOT_PASSWORD: root_photogallery_password
+    volumes:
+      - database_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_photogallery_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    environment:
+      APP_ENV: prod
+      APP_DEBUG: "0"
+      DEFAULT_URI: "http://localhost:8000"
+      APP_SECRET: "PhotoGalleryDockerSecret2026_ChangeBeforeProduction"
+      DATABASE_URL: "mysql://photogallery:photogallery_password@database:3306/photogallery?serverVersion=8.0.46&charset=utf8mb4"
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - uploads_data:/var/www/html/public/uploads
+
+volumes:
+  database_data:
+  uploads_data:
+
