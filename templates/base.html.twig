@@ -1,23 +1,158 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        {% block javascripts %}
-        {% endblock %}
+    <title>{% block title %}PhotoGallery{% endblock %}</title>
 
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            color: #263248;
+        }
+
+        .navbar {
+            background: #17243b;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            color: white;
+            font-size: 23px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #e5eaf4;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color .2s;
+        }
+
+        .nav-links a:hover {
+            color: #7ca5ff;
+        }
+
+        .nav-links .admin-link {
+            background: #315bd6;
+            padding: 10px 15px;
+            border-radius: 7px;
+            color: white;
+        }
+
+        .nav-links .logout-link {
+            border: 1px solid #718096;
+            padding: 9px 13px;
+            border-radius: 7px;
+        }
+
+        .page-content {
+            width: 92%;
+            max-width: 1400px;
+            margin: 30px auto;
+            min-height: 65vh;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #758096;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+
+    {% block stylesheets %}{% endblock %}
+    {% block javascripts %}{% endblock %}
+
+    {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
+
+    {% if frankenphp_hot_reload %}
+        <meta name="frankenphp-hot-reload:url"
+              content="{{ frankenphp_hot_reload }}">
         <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
+        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm"
+                type="module"></script>
+    {% endif %}
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="{{ path('app_home') }}" class="brand">
+        PhotoGallery
+    </a>
+
+    <nav class="nav-links">
+
+        <a href="{{ path('app_home') }}">Accueil</a>
+
+        {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+
+            <a href="{{ path('app_gallery') }}">Galerie</a>
+
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('app_admin') }}" class="admin-link">
+                    Administration
+                </a>
+            {% endif %}
+
+            <a href="{{ path('app_logout') }}" class="logout-link">
+                Déconnexion
+            </a>
+
+        {% else %}
+
+            <a href="{{ path('app_login') }}">Connexion</a>
+
+            <a href="{{ path('app_registration') }}">Inscription</a>
+
         {% endif %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+
+    </nav>
+
+</header>
+
+<main class="page-content">
+    {% block body %}{% endblock %}
+</main>
+
+<footer>
+    © {{ "now"|date("Y") }} PhotoGallery — Tous droits réservés.
+</footer>
+
+</body>
 </html>

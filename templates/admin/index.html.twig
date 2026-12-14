@@ -1,153 +1,309 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Administration - PhotoGallery</title>
+
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
     <style>
         * {
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f3f5f9;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f6fb;
             color: #263248;
         }
 
-        header {
-            background: #17243b;
+        .admin-header {
+            background: #14213d;
             color: white;
-            padding: 22px 5%;
+            padding: 21px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 20px;
         }
 
-        header h1 {
+        .admin-header h1 {
             margin: 0;
-            font-size: 23px;
+            font-size: 24px;
+            font-weight: 800;
         }
 
-        header a {
+        .admin-header nav {
+            display: flex;
+            gap: 22px;
+        }
+
+        .admin-header a {
             color: white;
             text-decoration: none;
-            margin-left: 18px;
+            font-weight: 600;
         }
 
-        main {
+        .admin-header a:hover {
+            color: #9db8ff;
+        }
+
+        .admin-main {
             width: 92%;
-            max-width: 1400px;
+            max-width: 1500px;
             margin: 35px auto;
         }
 
+        .dashboard-title {
+            color: #14213d;
+            font-size: 29px;
+            font-weight: 800;
+            margin: 0 0 25px;
+        }
+
+        /* DASHBOARD CARDS */
+
         .cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            margin-bottom: 32px;
+        }
+
+        .dashboard-card-link {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            border-radius: 16px;
+            outline-offset: 4px;
+        }
+
+        .dashboard-card-link:focus-visible {
+            outline: 3px solid #315bd6;
         }
 
         .card {
-            background: white;
+            position: relative;
+            height: 100%;
+            min-height: 155px;
             padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px #0000000c;
+            background: white;
+            border: 1px solid #e5e9f2;
+            border-radius: 16px;
+            box-shadow: 0 6px 24px rgba(28,43,75,.06);
+            transition: transform .2s ease,
+                        box-shadow .2s ease,
+                        border-color .2s ease;
+            cursor: pointer;
+        }
+
+        .dashboard-card-link:hover .card {
+            transform: translateY(-5px);
+            border-color: #b8c9f5;
+            box-shadow: 0 12px 28px rgba(40,85,217,.12);
+        }
+
+        .card-label {
+            margin: 0 0 12px;
+            color: #78849a;
+            font-size: 14px;
+            font-weight: 600;
         }
 
         .card h2 {
-            font-size: 30px;
-            margin: 10px 0 0;
-            color: #315bd6;
+            margin: 0;
+            color: #2855d9;
+            font-size: 36px;
+            font-weight: 800;
         }
+
+        .card-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            color: #78849a;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .card-action span {
+            color: #315bd6;
+            font-size: 19px;
+            transition: transform .2s;
+        }
+
+        .dashboard-card-link:hover .card-action span {
+            transform: translateX(5px);
+        }
+
+        /* TABLE SECTIONS */
 
         .section {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
+            scroll-margin-top: 25px;
+            padding: 26px;
             margin-bottom: 30px;
+            background: white;
+            border: 1px solid #e5e9f2;
+            border-radius: 16px;
+            box-shadow: 0 6px 24px rgba(28,43,75,.06);
             overflow-x: auto;
-            box-shadow: 0 3px 12px #0000000c;
         }
 
-        h2 {
-            margin-top: 0;
+        .section:target {
+            border-color: #a9bdf0;
+            box-shadow: 0 0 0 3px rgba(49,91,214,.09),
+                        0 6px 24px rgba(28,43,75,.06);
+        }
+
+        .section h2 {
+            margin: 0 0 22px;
+            color: #14213d;
+            font-size: 21px;
+            font-weight: 800;
         }
 
         table {
             width: 100%;
-            border-collapse: collapse;
-            min-width: 650px;
-        }
-
-        th, td {
-            padding: 14px 12px;
-            border-bottom: 1px solid #e8ebf0;
-            text-align: left;
+            min-width: 760px;
+            border-collapse: separate;
+            border-spacing: 0;
         }
 
         th {
-            background: #f7f8fb;
+            padding: 15px 13px;
+            background: #f3f6fc;
+            color: #53617b;
+            font-size: 12px;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+
+        td {
+            padding: 15px 13px;
+            border-bottom: 1px solid #e5e9f2;
+            color: #38445b;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #f8faff;
         }
 
         button {
-            border: none;
-            padding: 9px 12px;
-            border-radius: 6px;
-            color: white;
-            cursor: pointer;
             margin: 3px;
+            padding: 9px 12px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
         }
 
-        .blue { background: #315bd6; }
-        .orange { background: #e28a25; }
-        .red { background: #d94343; }
-        .green { background: #218b60; }
+        button:hover {
+            filter: brightness(.92);
+            transform: translateY(-1px);
+        }
+
+        .blue {
+            background: #2855d9;
+        }
+
+        .orange {
+            background: #d58a26;
+        }
+
+        .red {
+            background: #d94343;
+        }
 
         .badge {
-            padding: 5px 9px;
-            border-radius: 15px;
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
             font-size: 12px;
+            font-weight: 800;
         }
 
-        .admin { background: #dce5ff; color: #315bd6; }
-        .blocked { background: #ffe0e0; color: #b52e2e; }
-        .active { background: #d9f5e7; color: #18764c; }
+        .admin {
+            background: #e4eaff;
+            color: #2855d9;
+        }
+
+        .blocked {
+            background: #ffebeb;
+            color: #c53030;
+        }
+
+        .active {
+            background: #e0f6eb;
+            color: #16835d;
+        }
 
         .photo {
-            width: 75px;
+            width: 76px;
             height: 65px;
             object-fit: cover;
-            border-radius: 7px;
+            border: 1px solid #e5e9f2;
+            border-radius: 9px;
         }
 
         .flash {
-            padding: 13px;
-            border-radius: 7px;
+            padding: 14px 18px;
+            border-radius: 10px;
             margin-bottom: 15px;
-            background: #e0f5e8;
-            color: #176b43;
+            background: #eaf6ff;
+            border: 1px solid #cfe5f8;
+            color: #245c86;
         }
 
         .flash.error {
-            background: #ffe0e0;
-            color: #a51f1f;
+            background: #fff0f0;
+            border-color: #f2cccc;
+            color: #b52e2e;
         }
 
-        form {
-            display: inline-block;
+        .admin-footer {
+            padding: 22px;
+            color: #78849a;
+            text-align: center;
+            font-size: 13px;
         }
 
-        @media(max-width: 600px) {
-            header {
+        @media (max-width: 850px) {
+            .cards {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .admin-header {
                 flex-direction: column;
-                gap: 15px;
+                align-items: flex-start;
             }
 
-            main {
+            .admin-main {
                 width: 95%;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 15px;
             }
         }
     </style>
@@ -155,16 +311,18 @@
 
 <body>
 
-<header>
+<header class="admin-header">
+
     <h1>PhotoGallery | Administration</h1>
 
     <nav>
         <a href="{{ path('app_gallery') }}">Galerie</a>
         <a href="{{ path('app_logout') }}">Déconnexion</a>
     </nav>
+
 </header>
 
-<main>
+<main class="admin-main">
 
     {% for message in app.flashes('success') %}
         <div class="flash">{{ message }}</div>
@@ -174,37 +332,79 @@
         <div class="flash error">{{ message }}</div>
     {% endfor %}
 
-    <h2>Dashboard</h2>
+    <h2 class="dashboard-title">Dashboard</h2>
+
+    {# DASHBOARD STATISTICS #}
 
     <div class="cards">
-        <div class="card">
-            <p>Nombre d'utilisateurs</p>
-            <h2>{{ users|length }}</h2>
-        </div>
 
-        <div class="card">
-            <p>Nombre de photos</p>
-            <h2>{{ photos|length }}</h2>
-        </div>
+        <a href="#users-section"
+           class="dashboard-card-link"
+           aria-label="Voir la gestion des utilisateurs">
 
-        <div class="card">
-            <p>Administrateurs</p>
-            <h2>
+            <div class="card">
+                <p class="card-label">Nombre d'utilisateurs</p>
+                <h2>{{ users|length }}</h2>
+
+                <div class="card-action">
+                    <span>Voir les utilisateurs</span>
+                    <span>→</span>
+                </div>
+            </div>
+
+        </a>
+
+        <a href="#photos-section"
+           class="dashboard-card-link"
+           aria-label="Voir la gestion des photos">
+
+            <div class="card">
+                <p class="card-label">Nombre de photos</p>
+                <h2>{{ photos|length }}</h2>
+
+                <div class="card-action">
+                    <span>Voir les photos</span>
+                    <span>→</span>
+                </div>
+            </div>
+
+        </a>
+
+        <a href="#users-section"
+           class="dashboard-card-link"
+           aria-label="Voir les administrateurs">
+
+            <div class="card">
+                <p class="card-label">Administrateurs</p>
+
                 {% set adminCount = 0 %}
+
                 {% for user in users %}
                     {% if 'ROLE_ADMIN' in user.roles %}
                         {% set adminCount = adminCount + 1 %}
                     {% endif %}
                 {% endfor %}
-                {{ adminCount }}
-            </h2>
-        </div>
+
+                <h2>{{ adminCount }}</h2>
+
+                <div class="card-action">
+                    <span>Voir les rôles</span>
+                    <span>→</span>
+                </div>
+            </div>
+
+        </a>
+
     </div>
 
-    <section class="section">
+    {# USERS MANAGEMENT #}
+
+    <section class="section" id="users-section">
+
         <h2>Gestion des utilisateurs</h2>
 
         <table>
+
             <thead>
                 <tr>
                     <th>ID</th>
@@ -218,8 +418,11 @@
             </thead>
 
             <tbody>
+
                 {% for user in users %}
+
                     <tr>
+
                         <td>{{ user.id }}</td>
                         <td>{{ user.pseudo }}</td>
                         <td>{{ user.email }}</td>
@@ -242,11 +445,14 @@
                         </td>
 
                         <td>
+
                             {% if app.user.id != user.id %}
 
                                 <form method="post"
                                       action="{{ path('app_admin_user_role', {id: user.id}) }}">
-                                    <input type="hidden" name="_token"
+
+                                    <input type="hidden"
+                                           name="_token"
                                            value="{{ csrf_token('admin_role_' ~ user.id) }}">
 
                                     <button class="blue" type="submit">
@@ -256,11 +462,14 @@
                                             Promouvoir
                                         {% endif %}
                                     </button>
+
                                 </form>
 
                                 <form method="post"
                                       action="{{ path('app_admin_user_block', {id: user.id}) }}">
-                                    <input type="hidden" name="_token"
+
+                                    <input type="hidden"
+                                           name="_token"
                                            value="{{ csrf_token('admin_block_' ~ user.id) }}">
 
                                     <button class="orange" type="submit">
@@ -270,38 +479,55 @@
                                             Bloquer
                                         {% endif %}
                                     </button>
+
                                 </form>
 
                                 <form method="post"
                                       action="{{ path('app_admin_user_delete', {id: user.id}) }}"
                                       onsubmit="return confirm('Supprimer définitivement cet utilisateur et ses photos ?');">
 
-                                    <input type="hidden" name="_token"
+                                    <input type="hidden"
+                                           name="_token"
                                            value="{{ csrf_token('admin_delete_user_' ~ user.id) }}">
 
                                     <button class="red" type="submit">
                                         Supprimer
                                     </button>
+
                                 </form>
 
                             {% else %}
+
                                 <span>Votre compte</span>
+
                             {% endif %}
+
                         </td>
+
                     </tr>
+
                 {% else %}
+
                     <tr>
                         <td colspan="7">Aucun utilisateur.</td>
                     </tr>
+
                 {% endfor %}
+
             </tbody>
+
         </table>
+
     </section>
 
-    <section class="section">
+    {# PHOTOS MANAGEMENT #}
+
+    <section class="section" id="photos-section">
+
         <h2>Gestion des photos</h2>
 
         <table>
+
             <thead>
                 <tr>
                     <th>ID</th>
@@ -315,48 +541,72 @@
             </thead>
 
             <tbody>
+
                 {% for photo in photos %}
+
                     <tr>
+
                         <td>{{ photo.id }}</td>
 
                         <td>
-                            <img class="photo"
-                                 src="{{ asset('uploads/' ~ photo.filename) }}"
-                                 alt="{{ photo.filename }}">
+                            <img
+                                class="photo"
+                                src="{{ asset('uploads/' ~ photo.filename) }}"
+                                alt="{{ photo.filename }}"
+                            >
                         </td>
 
                         <td>{{ photo.filename }}</td>
+
                         <td>{{ photo.user.pseudo }}</td>
-                        <td>{{ (photo.size / 1024)|number_format(1, ',', ' ') }} KB</td>
+
+                        <td>
+                            {{ (photo.size / 1024)|number_format(1, ',', ' ') }} KB
+                        </td>
 
                         <td>
                             {{ photo.createdAt ? photo.createdAt|date('d/m/Y H:i') : '—' }}
                         </td>
 
                         <td>
+
                             <form method="post"
                                   action="{{ path('app_admin_photo_delete', {id: photo.id}) }}"
                                   onsubmit="return confirm('Supprimer cette photo ?');">
 
-                                <input type="hidden" name="_token"
+                                <input type="hidden"
+                                       name="_token"
                                        value="{{ csrf_token('admin_delete_photo_' ~ photo.id) }}">
 
                                 <button class="red" type="submit">
                                     Supprimer
                                 </button>
+
                             </form>
+
                         </td>
+
                     </tr>
+
                 {% else %}
+
                     <tr>
                         <td colspan="7">Aucune photo.</td>
                     </tr>
+
                 {% endfor %}
+
             </tbody>
+
         </table>
+
     </section>
 
 </main>
+
+<footer class="admin-footer">
+    © {{ "now"|date("Y") }} PhotoGallery — Administration
+</footer>
 
 </body>
 </html>
